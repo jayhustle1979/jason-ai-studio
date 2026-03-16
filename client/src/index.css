@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@700;800&display=swap');
+
+:root {
+  /* Deep dark studio palette — cinematic, creative */
+  --background: 224 15% 8%;
+  --foreground: 220 15% 92%;
+
+  --card: 224 15% 11%;
+  --card-foreground: 220 15% 92%;
+
+  --popover: 224 15% 11%;
+  --popover-foreground: 220 15% 92%;
+
+  --primary: 262 83% 68%;
+  --primary-foreground: 220 15% 98%;
+
+  --secondary: 224 15% 16%;
+  --secondary-foreground: 220 15% 80%;
+
+  --muted: 224 12% 14%;
+  --muted-foreground: 220 10% 50%;
+
+  --accent: 262 50% 22%;
+  --accent-foreground: 262 83% 80%;
+
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 220 15% 98%;
+
+  --border: 224 12% 18%;
+  --input: 224 12% 16%;
+  --ring: 262 83% 68%;
+
+  --radius: 0.625rem;
+
+  --font-display: 'Syne', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  /* Glow accent */
+  --glow: 0 0 24px hsl(262 83% 68% / 0.3);
+  --glow-sm: 0 0 12px hsl(262 83% 68% / 0.2);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100dvh;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  line-height: 1.6;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: hsl(var(--background)); }
+::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: hsl(var(--muted-foreground)); }
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 2px;
+  border-radius: calc(var(--radius) - 2px);
+}
+
+/* Generated image shimmer */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, hsl(var(--muted)) 25%, hsl(var(--border)) 50%, hsl(var(--muted)) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Pulse animation for generating state */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 12px hsl(262 83% 68% / 0.3); }
+  50% { box-shadow: 0 0 28px hsl(262 83% 68% / 0.6); }
+}
+
+.generating-pulse {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Image hover overlay */
+.img-overlay {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.group:hover .img-overlay { opacity: 1; }
